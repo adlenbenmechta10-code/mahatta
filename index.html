@@ -8,7 +8,7 @@
 <meta name="description" content="RIHÊVE (ريحيف): تختار القارورة، تختار الرايحة، ونعبّيوهالك. الدفع عند الاستلام وتوصيل لكل الولايات.">
 <link rel="canonical" href="https://adlenbenmechta10-code.github.io/mahatta/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-390 -360 1420 1420%22%3E%3Crect x=%22-390%22 y=%22-360%22 width=%221420%22 height=%221420%22 fill=%22%23A8621C%22/%3E%3Cpath fill=%22%23fff%22 d=%22M0 0h104v700h-104zM536 0h104v700h-104z%22/%3E%3Cpath fill=%22%23FFDDB0%22 d=%22M130 350h380v350h-380zM320 72.6C327.92 112.2 364 143 364 176A44 44 0 0 1 276 176C276 143 312.08 112.2 320 72.6z%22/%3E%3C/svg%3E">
-<meta property="og:type" content="website"><meta property="og:site_name" content="RIHÊVE"><meta property="og:title" content="3 روايح عالمية بثمن رايحة وحدة"><meta property="og:description" content="تخلّص كي توصلك، لكل الولايات."><meta property="og:url" content="https://adlenbenmechta10-code.github.io/mahatta/"><meta property="og:image" content="https://adlenbenmechta10-code.github.io/mahatta/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:type" content="website"><meta property="og:site_name" content="RIHÊVE"><meta property="og:title" content="3 روايح عالمية، أرخص من قارورة 100 مل"><meta property="og:description" content="تخلّص كي توصلك، لكل الولايات."><meta property="og:url" content="https://adlenbenmechta10-code.github.io/mahatta/"><meta property="og:image" content="https://adlenbenmechta10-code.github.io/mahatta/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"RIHÊVE","alternateName":["Riheve","ريحيف"],"url":"https://adlenbenmechta10-code.github.io/mahatta/","logo":"https://adlenbenmechta10-code.github.io/mahatta/icon.png"}</script>
 <meta name="theme-color" content="#A8621C">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -94,17 +94,17 @@ h2{font-size:clamp(30px,5.2vw,60px);letter-spacing:-.01em}
 .hrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
 @media(min-width:860px){
  .hcopy{padding:0 40px 40px;max-width:1320px;margin:0 auto;grid-template-columns:1fr 1fr;align-items:end}
- .hc1{justify-self:start;max-width:390px;display:grid;gap:22px}.hc2{justify-self:end;width:330px;display:grid;gap:12px}
+ .hc1{justify-self:start;max-width:420px;display:grid;gap:20px}.hero h1{font-size:clamp(26px,2.3vw,33px)}.hc2{justify-self:end;width:330px;display:grid;gap:12px}
  .hrow{display:block}
 }
-@media(max-width:859px){.hc1{display:contents}.hc2{order:-1}.hc2 .sw{width:196px;flex-wrap:wrap}.sw button{flex:0 0 24%;height:38px}.hc2{display:flex;align-items:center;justify-content:space-between;gap:10px}}
+@media(max-width:859px){.hc1{display:contents}.hc2{order:-1}.hc2 .sw{width:196px;flex-wrap:wrap}.sw button{flex:0 0 24%;height:44px}.hc2{display:flex;align-items:center;justify-content:space-between;gap:10px}}
 </style>
 <section class="hero" id="hero">
   <canvas id="heroCv" role="img" aria-label="قارورة عطر من الزجاج معمّرة بالرايحة المختارة"></canvas>
   <div class="hcopy">
     <div class="hc1">
-      <div><h1>عطرك المفضّل، بالقدر اللي تحتاجو.</h1>
-      <p class="hsub">تخلّص كي توصلك، لكل الولايات.</p></div>
+      <div><h1>3 روايح عالمية، أرخص من قارورة 100 مل</h1>
+      <p class="hsub" id="hsub">التوصيل مجاني، وتخلّص كي توصلك.</p></div>
       <div class="heroCta"><a href="#pack" class="btn btn-ink">اطلب باك 3 روايح</a><a href="#config" class="btn btn-line">قارورة وحدة</a></div>
     </div>
     <div class="hc2">
@@ -144,7 +144,7 @@ h2{font-size:clamp(30px,5.2vw,60px);letter-spacing:-.01em}
 </style>
 <section class="packSec" id="pack">
   <div class="wrap pkIntro">
-    <div><h2>3 روايح بثمن رايحة وحدة</h2>
+    <div><h2>اختار الباك تاعك</h2>
     <p>بلاصة ما تخلّص قارورة 100 مل من رايحة وحدة، خوذ ثلاث روايح وبدّل بيناتهم على حساب النهار. والتوصيل علينا.</p></div>
     <div id="packCmp"></div>
   </div>
@@ -1175,11 +1175,13 @@ function loop(now) {
   if (st.fizz > 0) st.fizz -= dt;
   st.tint = mix3(st.tint, st.tintTo, Math.min(1, dt * 3));
   stSl.step(dt, st.pouring ? Math.sin(now * .009) * 3.2 : 0);
-  updateParticles(dt); render(now);
+  updateParticles(dt); if (stageSeen) render(now); // ما نرسموش كي المسرح ما يبانش
   const alive = parts.bub.length || parts.rings.length || parts.drops.length || stSl.on || Math.abs(st.tint[1] - st.tintTo[1]) > .004;
   if (phases || S.busy || alive || st.amp > .03) requestAnimationFrame(loop);
   else { loopOn = false; st.amp = 0; render(now); }
 }
+let stageSeen = true;
+new IntersectionObserver(e => { stageSeen = e[e.length - 1].isIntersecting; if (stageSeen && S.step === 2) render(performance.now()); }).observe(sc);
 const surfY = () => levelY(D, st.level);
 function render(now) {
   if (!SW || !D) return;
@@ -1612,6 +1614,7 @@ $("#nudgeX").addEventListener("click", hideNudge);
 $("#skip").addEventListener("click", () => { S.fast = true; $("#skip").hidden = true; });
 if (REVIEWS.length) { $("#reviews").hidden = false; $("#revGrid").innerHTML = REVIEWS.map(r => `<div><p>${esc(r.text)}</p><small>${esc(r.name)}${r.city ? "، " + esc(r.city) : ""}</small></div>`).join(""); }
 $("#legal").textContent = LEGAL;
+$("#hsub").textContent = `من ${fmt(Math.min(...Object.values(PACK.sizes)))}، التوصيل مجاني، وتخلّص كي توصلك.`;
 $("#sbarT").textContent = `من ${fmt(Math.min(...Object.values(PACK.sizes)))}، توصيل مجاني`;
 const seen = { hero: true, pack: false, config: false };
 function sbar() { $("#sbar").classList.toggle("on", !seen.hero && !seen.pack && !seen.config && !$("#drawer").classList.contains("on")); }
