@@ -94,8 +94,10 @@ legend{font-weight:700;margin-bottom:8px}#panel fieldset{margin-bottom:20px}
 #panel .scents{grid-template-columns:1fr 1fr;column-gap:16px}#panel .sc{align-items:flex-start;padding:9px 4px}#panel .sc em{display:block;font-size:18px;margin-top:2px}#panel .sc b{font-size:20px}
 .chip{flex:none;width:22px;height:34px;border-radius:4px 4px 3px 3px;border:1.5px solid var(--ink);background:linear-gradient(#fff 24%,var(--c) 24%)}
 .tk>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;border-bottom:1px solid var(--rule)}.tk .nm b{font-size:34px;line-height:1.1;display:block}.tk .nm small{color:var(--mid);font-size:17px}.tk .tt{border:0;font-weight:800;font-size:26px;margin-bottom:10px}
-#panel .btn+.btn{margin-top:10px}#panel .btn+.lnk{margin-top:8px}
-.up{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:18px;margin-top:14px;padding-top:10px;border-top:1px solid var(--rule)}
+#panel .btn+.btn{margin-top:10px}
+.szs canvas,.shs canvas{width:100%;height:96px;border-radius:2px;margin-bottom:5px}.szs button,.shs button{padding:4px 4px 7px}.shs button{flex:0 1 calc(50% - 4px)}.shs canvas{height:118px}
+.tk .tt small{display:block;font-size:17px;font-weight:700;color:#1b5e86;line-height:1.25}.tip{margin:8px 0 0;font-weight:700;text-align:center;line-height:1.35}.lks{display:flex;justify-content:space-between;gap:14px;margin-top:6px}
+.tray{margin-top:18px;padding-top:12px;border-top:1px solid var(--rule)}.tray p{font-weight:700}.tray ul{display:flex;gap:12px;overflow-x:auto;margin:6px 0 10px}.tray li{flex:none;width:86px;line-height:1.15}.tray canvas{width:86px;height:107px;border-radius:2px;margin-bottom:5px}.tray span{display:block;font-family:var(--brand);font-size:17px}.tray small{font-size:16px;color:var(--mid)}.tray .lnk{display:block;font-size:16px;min-height:36px}
 @media(min-width:900px){#fill{display:grid;grid-template-columns:1fr minmax(420px,42%);align-items:start}#fill #stage{position:sticky;top:0;height:clamp(640px,100svh,900px)}#side{padding:72px 56px 56px;max-width:640px}#ml{font-size:clamp(120px,13vw,210px);top:40px;inset-inline-start:44px}[dir=ltr] #ml{inset-inline:auto 44px}#ml small{font-size:34px}#side>p{font-size:21px;margin-bottom:28px}}
 /* علاش الباك */
 #why{background:var(--ink);color:#fff;padding:72px 0 80px}#why p{margin-top:10px;font-size:21px;max-width:34em;color:#cdd8ea}
@@ -122,7 +124,7 @@ dialog{position:fixed;inset:0;margin:0;margin-inline-start:auto;width:min(480px,
 dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:rgba(13,31,58,.5)}
 #dHead{display:flex;align-items:center;justify-content:space-between;padding:10px 20px;border-bottom:1px solid var(--rule)}#dHead h2{font-size:26px}#dX{min-width:44px;min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:5px}
 #dBody{flex:1;overflow:auto;padding:8px 20px 24px;overscroll-behavior:contain}#dFoot:not(:empty){padding:12px 20px max(12px,env(safe-area-inset-bottom));border-top:1px solid var(--rule)}#dFoot .lnk{display:block;margin:auto}
-.it .seg small{color:inherit;text-align:center}
+.it .seg.seg small,[dir=rtl] .it .seg small{color:inherit;text-align:center}
 .pay{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;line-height:1.2}.pay b{font-size:30px;font-weight:800}.pay small{display:block;color:var(--mid);font-size:16px}
 .it{display:grid;grid-template-columns:auto 1fr;gap:14px;padding:12px 0;border-bottom:1px solid var(--rule);line-height:1.25}.it canvas{width:82px;height:90px;border-radius:3px;background:var(--wall)}.it canvas.p{width:123px}.it b{font-size:22px}.it .p+div b{font-family:var(--body);font-weight:800}.it small{display:block;color:var(--mid);font-size:16px}[dir=rtl] .it small{text-align:right}
 .it .seg{grid-column:1/-1}.qr{display:flex;align-items:center;justify-content:space-between;margin-top:6px}.qr strong{font-size:20px}.qty{display:flex;align-items:center}.qty button{width:40px;height:40px;font-size:24px;line-height:1;box-shadow:inset 0 0 0 1.5px var(--rule);border-radius:3px}.qty span{min-width:34px;text-align:center;font-weight:700}
@@ -215,7 +217,7 @@ const COMMUNES = ["أدرار~Adrar|اقبلي~Akabli|أولف~Aoulef|بودة~B
 /* ---------------- اللغات ---------------- */
 const T = {
   ar: {
-    pickS: "اختار رايحة أخرى", sizeL: "الحجم", shapeL: "الشكل", upsell: "زيد زوج روايح وخوذ الباك بـ {0}", upsellB: "دير باك", pbar: "باك 3 روايح", nml: "{0} مل كل وحدة", lang: "اللغة", from: "ابتداءً من {0}", inPack: "راهي في الباك", title: "RIHÊVE ريحيف، ثلاث روايح في باك واحد", nav1: "اختار روايحك", nav2: "عمّر قارورتك", nav3: "أسئلة", cart: "السلة",
+    more: "زيد قارورة أخرى", buyAll: "اطلبهم دركا", mine: "اللي عمّرتهم", rest: "اطلب هاذو", pkd: "ولّاو باك، وفّرت {0}", pickS: "اختار رايحة أخرى", sizeL: "الحجم", shapeL: "الشكل", upsell: "زيد زوج روايح وخوذ الباك بـ {0}", upsellB: "دير باك", pbar: "باك 3 روايح", nml: "{0} مل كل وحدة", lang: "اللغة", from: "ابتداءً من {0}", inPack: "راهي في الباك", title: "RIHÊVE ريحيف، ثلاث روايح في باك واحد", nav1: "اختار روايحك", nav2: "عمّر قارورتك", nav3: "أسئلة", cart: "السلة",
     h1: "ثلاث روايح، أرخص من قارورة وحدة 100 مل", h1b: "ثلاث روايح في باك واحد، والتوصيل علينا", hsub: "نعبّيوهم من القوارير الأصلية ونوصلوهم لولايتك. تخلّص كي توصلك.",
     presets: "باكات واجدة", swap: "بدّل {0}", swapHint: "اضغط على قارورة باش تبدّل رايحتها", buy3: "اطلب الثلاثة", free: "التوصيل مجاني", size: "حجم القوارير",
     fillH: "عمّرها قدّام عينيك", fillP: "اختار القارورة، اختار الرايحة، وشوفها تتعبّى.",
@@ -239,7 +241,7 @@ const T = {
     mHi: "السلام عليكم، حاب نأكد الطلب تاعي", mItems: "الطلبية", mGift: "الاسم على الملصقات", mCod: "الدفع عند الاستلام", nudge: "الباك تاعك ناقص، باقي {0}", nudgeB: "كمّلو", was: "قبل"
   },
   fr: {
-    pickS: "Choisir un autre parfum", sizeL: "Taille", shapeL: "Forme", upsell: "Ajoutez deux parfums et prenez le pack à {0}", upsellB: "Faire un pack", pbar: "Pack de 3 parfums", nml: "{0} ml chacun", lang: "Langue", from: "à partir de {0}", inPack: "Déjà dans le pack", title: "RIHÊVE, trois parfums en un seul pack", nav1: "Choisir mes parfums", nav2: "Remplir un flacon", nav3: "Questions", cart: "Panier",
+    more: "Ajouter un autre flacon", buyAll: "Commander le tout", mine: "Déjà remplis", rest: "Commander ceux-ci", pkd: "C’est un pack, vous économisez {0}", pickS: "Choisir un autre parfum", sizeL: "Taille", shapeL: "Forme", upsell: "Ajoutez deux parfums et prenez le pack à {0}", upsellB: "Faire un pack", pbar: "Pack de 3 parfums", nml: "{0} ml chacun", lang: "Langue", from: "à partir de {0}", inPack: "Déjà dans le pack", title: "RIHÊVE, trois parfums en un seul pack", nav1: "Choisir mes parfums", nav2: "Remplir un flacon", nav3: "Questions", cart: "Panier",
     h1: "Trois parfums, moins cher qu’un seul flacon de 100 ml", h1b: "Trois parfums en un seul pack, livraison offerte", hsub: "Remplis depuis les flacons d’origine et livrés dans votre wilaya. Vous payez à la réception.",
     presets: "Packs prêts", swap: "Changer {0}", swapHint: "Touchez un flacon pour changer son parfum", buy3: "Commander les trois", free: "Livraison gratuite", size: "Taille des flacons",
     fillH: "Votre flacon, rempli sous vos yeux", fillP: "Choisissez le flacon, puis le parfum, et regardez-le se remplir.",
@@ -263,7 +265,7 @@ const T = {
     mHi: "Bonjour, je souhaite confirmer ma commande", mItems: "Commande", mGift: "Prénom sur les étiquettes", mCod: "Paiement à la livraison", nudge: "Votre pack n’est pas complet, il manque {0}", nudgeB: "Terminer", was: "avant"
   },
   en: {
-    pickS: "Choose another perfume", sizeL: "Size", shapeL: "Shape", upsell: "Add two perfumes and take the pack for {0}", upsellB: "Make it a pack", pbar: "Pack of 3 perfumes", nml: "{0} ml each", lang: "Language", from: "from {0}", inPack: "Already in the pack", title: "RIHÊVE, three perfumes in one pack", nav1: "Choose my perfumes", nav2: "Fill a bottle", nav3: "Questions", cart: "Bag",
+    more: "Add another bottle", buyAll: "Order them all", mine: "Already filled", rest: "Order these", pkd: "That makes a pack, you save {0}", pickS: "Choose another perfume", sizeL: "Size", shapeL: "Shape", upsell: "Add two perfumes and take the pack for {0}", upsellB: "Make it a pack", pbar: "Pack of 3 perfumes", nml: "{0} ml each", lang: "Language", from: "from {0}", inPack: "Already in the pack", title: "RIHÊVE, three perfumes in one pack", nav1: "Choose my perfumes", nav2: "Fill a bottle", nav3: "Questions", cart: "Bag",
     h1: "Three perfumes for less than one 100 ml bottle", h1b: "Three perfumes in one pack, delivery included", hsub: "Filled from the original bottles and delivered to your wilaya. You pay on delivery.",
     presets: "Ready packs", swap: "Change {0}", swapHint: "Tap a bottle to change its perfume", buy3: "Order all three", free: "Free delivery", size: "Bottle size",
     fillH: "Watch yours being filled", fillP: "Choose the bottle, then the perfume, and watch it fill.",
@@ -290,6 +292,7 @@ const T = {
 let LG = "ar";
 try { const q = new URLSearchParams(location.search).get("lang"), s = localStorage.getItem("riheve_lang"); LG = T[q] ? q : T[s] ? s : "ar"; } catch (e) {}
 const t = (k, ...a) => (T[LG][k] === undefined ? T.ar[k] || k : T[LG][k]).replace(/\{(\d)\}/g, (_, i) => a[i]);
+const sep = () => LG === "ar" ? "، " : ", ";
 const fmt = n => { const s = String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, LG === "fr" ? "\u202f" : ","); return s + (LG === "ar" ? " دج" : "\u00a0DA"); };
 
 const FILL_MAX = 0.84, MARK = {"p": "M0 0h84v700h-84zM84 0H148A186.0 186.0 0 0 1 148 372H84zM84 36V336H140A103.68 150.0 0 0 0 140 36zM142 372L236 372L376 700L284 700zM488 0h84v700h-84zM710 0h84v700h-84zM1018 0h84v700h-84zM1240 0h84v700h-84zM1324 0h186v36h-186zM1324 324h140v36h-140zM1324 664h186v36h-186zM1554 0L1646.4 0L1823.8 614L1967 0L1984 0L1799.6 700L1763.6 700zM2076 0h84v700h-84zM2160 0h186v36h-186zM2160 324h140v36h-140zM2160 664h186v36h-186z", "d": "M1375 -196.5C1383.28 -155.1 1421 -122.9 1421 -88.4A46 46 0 0 1 1329 -88.4C1329 -122.9 1366.72 -155.1 1375 -196.5z", "h": [816, 180], "w": 2346};
@@ -679,9 +682,10 @@ const CALM = matchMedia("(prefers-reduced-motion:reduce)").matches;
 const store = { get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v === null ? d : v; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
 
 /* ---------------- الأسعار ---------------- */
+const fullName = s => s.name.includes(s.brand) ? s.name : `${s.name} ${s.brand}`;
 const single = (s, b) => b.price + s.prices[b.ml];
 const ptOf = id => by(BOTTLES, id);
-const okItem = i => i && ptOf(i.b) && i.q > 0 && (i.t === "p" ? Array.isArray(i.s) && i.s.length === PACK.count && i.s.every(x => by(SCENTS, x)) && PACK.sizes[ptOf(i.b).ml] : by(SCENTS, i.s));
+const okItem = i => i && ptOf(i.b) && i.q > 0 && (i.t === "p" ? Array.isArray(i.s) && i.s.length === PACK.count && i.s.every(x => by(SCENTS, x)) && PACK.sizes[ptOf(i.b).ml] && (!i.bs || i.bs.length === i.s.length && i.bs.every(ptOf)) : by(SCENTS, i.s));
 const S = { cart: (store.get("mahatta_cart", []) || []).filter(okItem), express: null, dlv: "office", view: "cart", pend: null, last: null };
 const F = Object.assign({ name: "", phone: "", wil: "", com: "", adr: "", gift: "" }, store.get("mahatta_form", {}));
 const list = () => S.express || S.cart;
@@ -776,7 +780,8 @@ const wb = () => BOTTLES.find(b => b.ml === W.ml && b.shape === W.shape) || BOTT
 function stageLayout() {
   if (!wcv.offsetWidth) return; const w = wcv.offsetWidth, h = wcv.offsetHeight, b = wb(), g = geo(b), rtl = document.dir === "rtl";
   const ppu = Math.min(w / 3.9, h / 4.95), big = w > 560;
-  W.L = { w, h, ppu, g, b, by: h - (big ? .72 : .52) * ppu, m: rtl ? 1 : -1, sx: (rtl ? -1 : 1) * (big ? .62 : .42), big }; // m: القارورة الأصلية تجي من جهة الضو stageKick();
+  W.L = { w, h, ppu, g, b, by: h - (big ? .72 : .52) * ppu, m: rtl ? 1 : -1, sx: (rtl ? -1 : 1) * (big ? .62 : .42), big };
+  stageKick(); // m: القارورة الأصلية تجي من جهة الضو
 }
 function stageDraw(now) {
   const L = W.L; if (!L) return; sizeCv(wcv); const g = L.g, k = wcv.width / L.w, col = W.col || [1, 1, 1], level = lvOf(g, W.lv * .96), yaw = -.1 + W.turn, c = W.cap, items = [], bs = [{ g, x: 0, col, level, lbl: W.lbl > .5, cap: c < .02 ? undefined : false }];
@@ -851,18 +856,47 @@ function panel() {
   const b = wb(), P = $("#panel"), n = W.step, head = [t("s1"), t("s2"), t("s3")].map((x, i) => `<li${i + 1 === n ? ' aria-current="step"' : ""}>${x}</li>`).join("");
   let h = `<ol class="steps">${head}</ol>`;
   if (n === 1) {
-    h += `<fieldset><legend>${t("sizeL")}</legend><div class="szs">${Object.keys(BOTTLE_PRICES).map(ml => `<button type="button" data-wml="${ml}" aria-pressed="${ml == W.ml}"><b>${t("ml", ml)}</b><small>${fmt(BOTTLE_PRICES[ml])}</small></button>`).join("")}</div></fieldset>
-      <fieldset><legend>${t("shapeL")}</legend><div class="shs">${BOTTLES.filter(x => x.ml === W.ml).map(x => `<button type="button" data-shape="${x.shape}" aria-pressed="${x.id === b.id}">${t(x.shape)}</button>`).join("")}</div></fieldset>
-      <button type="button" class="btn" id="toScents">${t("next1")}</button>`;
-  } else if (n === 2) h += `<p class="hint">${t("scentsS", W.ml)}</p><div class="scents" id="scents"></div><button type="button" class="lnk" id="toBottle">${t("back")}</button>`;
+    h += `<fieldset><legend>${t("sizeL")}</legend><div class="szs">${Object.keys(BOTTLE_PRICES).map(ml => `<button type="button" data-wml="${ml}" aria-pressed="${ml == W.ml}"><canvas width="140" height="190" data-pb="${(BOTTLES.find(x => x.ml == ml && x.shape === W.shape) || BOTTLES.find(x => x.ml == ml)).id}"></canvas><b>${t("ml", ml)}</b><small>${fmt(BOTTLE_PRICES[ml])}</small></button>`).join("")}</div></fieldset>
+      <fieldset><legend>${t("shapeL")}</legend><div class="shs">${BOTTLES.filter(x => x.ml === W.ml).map(x => `<button type="button" data-shape="${x.shape}" aria-pressed="${x.id === b.id}"><canvas width="140" height="190" data-pb="${x.id}"></canvas>${t(x.shape)}</button>`).join("")}</div></fieldset>
+      <button type="button" class="btn" id="toScents">${t("next1")}</button>` + trayHTML(W.tray, 1);
+  } else if (n === 2) h += `<p class="hint">${t("scentsS", W.ml)}</p><div class="scents" id="scents"></div><button type="button" class="lnk" id="toBottle">${t("back")}</button>` + trayHTML(W.tray, 1);
   else {
-    const s = by(SCENTS, W.id);
-    h += `<dl class="tk"><div class="nm"><dt><b lang="en">${esc(s.name)}</b><small>${esc(s.brand)}</small></dt><dd>${t("ml", W.ml)}</dd></div><div><dt>${t("rBottle")}</dt><dd>${fmt(b.price)}</dd></div><div><dt>${t("rFill", W.ml)}</dt><dd>${fmt(s.prices[W.ml])}</dd></div><div class="tt"><dt>${t("total")}</dt><dd>${fmt(single(s, b))}</dd></div></dl>
-      <button type="button" class="btn" id="buyNow">${t("buyNow")}</button><button type="button" class="btn ln" id="addOne">${t("add")}</button><button type="button" class="lnk" id="other">${t("other")}</button>
-      <div class="up"><p>${t("upsell", fmt(PACK.sizes[PACK.sizes[W.ml] ? W.ml : 30]))}</p><button type="button" class="lnk" id="mkPack">${t("upsellB")}</button></div>`;
+    const s = by(SCENTS, W.id), all = filled(), many = all.length > 1, c = costOf(all), save = plain(all) - c, tip = nudge(all);
+    h += `<dl class="tk"><div class="nm"><dt><b lang="en">${esc(s.name)}</b><small>${esc(s.brand)}</small></dt><dd>${t("ml", W.ml)}</dd></div><div><dt>${t("rBottle")}</dt><dd>${fmt(b.price)}</dd></div><div><dt>${t("rFill", W.ml)}</dt><dd>${fmt(s.prices[W.ml])}</dd></div>${many ? "</dl>" + trayHTML(W.tray) + `<dl class="tk">` : ""}<div class="tt"><dt>${t("total")}${save > 0 ? `<small>${t("pkd", fmt(save))}</small>` : ""}</dt><dd>${fmt(c)}</dd></div></dl>
+      <button type="button" class="btn" id="buyNow">${t(many ? "buyAll" : "buyNow")}</button><button type="button" class="btn ln" id="more">${t("more")}</button>${tip ? `<p class="tip">${tip}</p>` : ""}<div class="lks"><button type="button" class="lnk" id="addOne">${t("add")}</button><button type="button" class="lnk" id="other">${t("other")}</button></div>`;
   }
-  P.innerHTML = h; $("#side").dataset.step = n; scentList(); live();
+  P.innerHTML = h; $("#side").dataset.step = n; scentList(); live(); shots();
 }
+/* القوارير اللي عمّرهم الزبون وحدة مور وحدة. كل ثلاثة من نفس الحجم يولّيو بثمن الباك */
+W.tray = (store.get("riheve_tray", []) || []).filter(x => x && ptOf(x.b) && by(SCENTS, x.s)).slice(0, 12);
+const saveTray = () => store.set("riheve_tray", W.tray);
+const filled = () => W.step === 3 && W.id ? [...W.tray, { b: wb().id, s: W.id }] : W.tray.slice();
+const plain = a => a.reduce((n, x) => n + single(by(SCENTS, x.s), ptOf(x.b)), 0);
+function bundle(a) {
+  const out = [], left = [];
+  for (const ml of Object.keys(BOTTLE_PRICES)) {
+    const g = a.filter(x => ptOf(x.b).ml == ml).sort((x, y) => plain([y]) - plain([x])), p = PACK.sizes[ml];
+    while (p && g.length >= PACK.count && plain(g.slice(0, PACK.count)) > p) { const k = g.splice(0, PACK.count); out.push({ t: "p", b: k[0].b, bs: k.map(x => x.b), s: k.map(x => x.s), n: "", q: 1 }); }
+    left.push(...g);
+  }
+  for (const x of left) { const h = out.find(o => o.t === "s" && o.b === x.b && o.s === x.s); h ? h.q++ : out.push({ t: "s", b: x.b, s: x.s, q: 1 }); }
+  return out;
+}
+const costOf = a => bundle(a).reduce((n, i) => n + unit(i) * i.q, 0);
+function nudge(a) { // واش يربح إذا زاد قارورة من نفس الحجم
+  const p = PACK.sizes[W.ml], g = a.filter(x => ptOf(x.b).ml === W.ml), n = g.length % PACK.count; if (!p || !n) return "";
+  if (n === 1) return t("upsell", fmt(p)); const c = p - plain(g.slice(-2)); return c > 0 ? t("pb2", fmt(c)) : t("pb2f");
+}
+const trayHTML = (a, own) => a.length ? `<div class="tray"><p>${t("mine")}</p><ul>${a.map((x, i) => `<li><canvas width="120" height="150" data-tb="${x.b}" data-ts="${x.s}"></canvas><span lang="en">${esc(by(SCENTS, x.s).name)}</span><small>${t("ml", ptOf(x.b).ml)}</small><button type="button" class="lnk" data-tdel="${i}" aria-label="${t("remove", by(SCENTS, x.s).name)}">${t("del")}</button></li>`).join("")}</ul>${own ? `<button type="button" class="btn ln" id="orderTray">${t("rest")}${sep()}${fmt(costOf(a))}</button>` : ""}</div>` : "";
+function shot(cv, b, id, tall) { // صورة القارورة وحدها. tall: نفس السلّم للكل، باش يبان الفرق في الحجم
+  whenReady(() => { if (cv.clientWidth) { cv.width = Math.round(cv.clientWidth * 1.7); cv.height = Math.round(cv.clientHeight * 1.7); } const g = geo(b), w = cv.width, h = cv.height, ppu = Math.min(h / ((tall || g.H + g.ch) + .5), w / (g.hw * 2 + .45)), s = id && by(SCENTS, id), col = s ? hex3(s.color) : [1, 1, 1], level = s ? lvOf(g, .96) : 0;
+    show(cv, { ppu, ox: -w / 2 / ppu, oy: -.24 }, wallOf({ sx: document.dir === "rtl" ? -.5 : .5, ax: 0, st: 9, aw: g.hw + .3, n: 1, ay: g.H + g.ch + .8 }, [{ g, x: 0, col, level, lbl: !!s }]), [{ g, level, col, yaw: -.1, label: s ? labelFor(b, s.name) : null }, capItem(g, 0, { yaw: -.1 })]); });
+}
+function shots() {
+  const P = $("#panel"), top = a => Math.max(...a.map(b => { const g = geo(b); return g.H + g.ch; })), T = top(BOTTLES), M = top(BOTTLES.filter(b => b.ml === W.ml));
+  $$("[data-pb]", P).forEach(c => shot(c, ptOf(c.dataset.pb), null, c.closest(".shs") ? M : T)); $$("[data-tb]", P).forEach(c => shot(c, ptOf(c.dataset.tb), c.dataset.ts));
+}
+const again = () => { resetPour(); W.step = 1; panel(); stageLayout(); stageKick(); };
 function resetPour() { W.tl = null; W.queue = undefined; W.id = null; W.lv = W.lbl = W.cap = 0; W.src = W.stream = null; W.bub = []; W.drop = []; W.ring = []; $("#skip").hidden = true; }
 $("#panel").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
@@ -872,9 +906,11 @@ $("#panel").addEventListener("click", e => {
   else if (b.id === "toBottle") { resetPour(); W.step = 1; panel(); stageKick(); stageLayout(); }
   else if (b.id === "other") { W.step = 2; panel(); }
   else if (d.s) { if (d.s !== W.id || W.queue) { pour(d.s); toStage(); } }
-  else if (b.id === "buyNow") orderNow([{ t: "s", b: wb().id, s: W.id, q: 1 }]);
-  else if (b.id === "addOne") { addCart({ t: "s", b: wb().id, s: W.id, q: 1 }); b.textContent = t("added"); }
-  else if (b.id === "mkPack") { if (PACK.sizes[W.ml]) H.ml = W.ml; if (!H.ids.includes(W.id)) heroSet(1, W.id); H.name = packName(); heroText(); heroLayout(); $("#hero").scrollIntoView(); }
+  else if (b.id === "buyNow") orderNow(bundle(filled()), 1);
+  else if (b.id === "orderTray") orderNow(bundle(W.tray), 1);
+  else if (d.tdel) { W.tray.splice(+d.tdel, 1); saveTray(); panel(); }
+  else if (b.id === "more") { W.tray = filled(); saveTray(); again(); if (innerWidth < 900) toStage(); $("#toScents").focus({ preventScroll: true }); }
+  else if (b.id === "addOne") { bundle(filled()).forEach(addCart); W.tray = []; saveTray(); again(); S.express = null; openDlg("cart"); }
 });
 function toStage() { if (innerWidth < 900) $("#fill").scrollIntoView({ behavior: CALM ? "auto" : "smooth" }); }
 $("#skip").onclick = SKIP;
@@ -883,20 +919,20 @@ $("#skip").onclick = SKIP;
 const dlg = $("#dlg"), dB = $("#dBody"), dF = $("#dFoot");
 function badge() { const n = S.cart.reduce((a, i) => a + i.q, 0); $("#cartN").textContent = n; $("#cartN").hidden = !n; }
 function saveCart() { store.set("mahatta_cart", S.cart); badge(); }
-function addCart(it) { const k = i => JSON.stringify([i.t, i.b, i.s]), h = S.cart.find(i => k(i) === k(it)); if (h) h.q = Math.min(20, h.q + it.q); else S.cart.push(it); saveCart(); track("AddToCart", unit(it)); }
+function addCart(it) { const k = i => JSON.stringify([i.t, i.b, i.s, i.bs]), h = S.cart.find(i => k(i) === k(it)); if (h) h.q = Math.min(20, h.q + it.q); else S.cart.push(it); saveCart(); track("AddToCart", unit(it)); }
 function openDlg(v) { S.view = v; drawDlg(); if (!dlg.open) { dlg.showModal(); document.documentElement.classList.add("lock"); } dB.scrollTop = 0; }
 dlg.addEventListener("close", () => { document.documentElement.classList.remove("lock"); if (S.view !== "cart") S.express = null; });
 dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
 $("#dX").onclick = () => dlg.close();
 $("#cartBtn").onclick = () => { S.express = null; openDlg("cart"); };
-function orderNow(l) { S.express = l; openDlg("form"); const v = subtotal(); track("AddToCart", v); track("InitiateCheckout", v); }
+function orderNow(l, tray) { S.express = l; S.tray = !!tray; openDlg("form"); const v = subtotal(); track("AddToCart", v); track("InitiateCheckout", v); }
 function mini(cv, it) { // صورة صغيرة من نفس المشهد
-  glReady(() => { const b = ptOf(it.b), g = geo(b), ids = it.t === "p" ? it.s : [it.s], n = ids.length, st = g.hw * 2 + .4, w = cv.width, h = cv.height, ppu = Math.min(w / (n * st + .5), h / (g.H + g.ch + .95)), bs = [], items = [];
-    ids.forEach((id, i) => { const s = by(SCENTS, id), x = (i - (n - 1) / 2) * st, col = hex3(s.color), level = lvOf(g, .96); bs.push({ g, x, col, level, lbl: 1 }); items.push({ g, pos: [x, 0, 0], level, col, yaw: .1, label: labelFor(b, s.name) }, capItem(g, x, { yaw: .1 })); });
+  whenReady(() => { const b = ptOf(it.b), g = geo(b), ids = it.t === "p" ? it.s : [it.s], n = ids.length, st = g.hw * 2 + .4, w = cv.width, h = cv.height, ppu = Math.min(w / (n * st + .5), h / (g.H + g.ch + .95)), bs = [], items = [];
+    ids.forEach((id, i) => { const s = by(SCENTS, id), x = (i - (n - 1) / 2) * st, col = hex3(s.color), B = it.bs ? ptOf(it.bs[i]) : b, G = geo(B), level = lvOf(G, .96); bs.push({ g: G, x, col, level, lbl: 1 }); items.push({ g: G, pos: [x, 0, 0], level, col, yaw: .1, label: labelFor(B, s.name) }, capItem(G, x, { yaw: .1 })); });
     const o = -(h / ppu - (g.H + g.ch + .07)) / 2 - .05; show(cv, { ppu, ox: -w / 2 / ppu, oy: o }, wallOf({ sx: -.5, ax: 0, st, aw: st * .44, n, ay: g.H + g.ch + .75 }, bs), items); });
 }
 const itName = i => i.t === "p" ? t("pbar") : by(SCENTS, i.s).name;
-const itSub = i => i.t === "p" ? i.s.map(x => by(SCENTS, x).name).join(", ") : `${t("ml", ptOf(i.b).ml)}, ${t(ptOf(i.b).shape)}`;
+const itSub = i => i.t === "p" ? i.s.map(x => by(SCENTS, x).name).join(", ") : `${t("ml", ptOf(i.b).ml)}${sep()}${t(ptOf(i.b).shape)}`;
 function line(i, n, form) {
   const b = ptOf(i.b), sz = i.t === "p" ? `<div class="seg wide">${Object.keys(PACK.sizes).map(ml => { const x = BOTTLES.find(z => z.ml == ml && z.shape === b.shape) || BOTTLES.find(z => z.ml == ml); return `<button type="button" data-xb="${x.id}" data-i="${n}" aria-pressed="${b.ml == ml}">${t("x3", ml)}<small>${fmt(PACK.sizes[ml])}</small></button>`; }).join("")}</div>` : "";
   return `<li class="it"><canvas width="${i.t === "p" ? 300 : 200}" height="220" data-mini="${n}" class="${i.t}"></canvas><div><b lang="en">${esc(itName(i))}</b><small dir="auto">${esc(itSub(i))}</small><div class="qr"><div class="qty"><button type="button" data-xq="-1" data-i="${n}" aria-label="${t("minus")}">−</button><span>${i.q}</span><button type="button" data-xq="1" data-i="${n}" aria-label="${t("plus")}">+</button></div><strong>${fmt(unit(i) * i.q)}</strong></div>${form ? "" : `<button type="button" class="lnk" data-del="${n}">${t("del")}</button>`}</div>${sz}</li>`;
@@ -940,7 +976,7 @@ const setF = (k, v) => { F[k] = v; store.set("mahatta_form", F); const e = $("#f
 dlg.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
   if (d.xq) { const i = list()[+d.i]; i.q = clamp(i.q + +d.xq, 1, 20); if (!S.express) saveCart(); redraw(); }
-  else if (d.xb) { list()[+d.i].b = d.xb; if (!S.express) saveCart(); redraw(); }
+  else if (d.xb) { const it = list()[+d.i], ml = ptOf(d.xb).ml; it.b = d.xb; if (it.bs) it.bs = it.bs.map(z => (BOTTLES.find(q => q.ml === ml && q.shape === ptOf(z).shape) || ptOf(d.xb)).id); if (!S.express) saveCart(); redraw(); }
   else if (d.del) { S.cart.splice(+d.del, 1); saveCart(); redraw(); }
   else if (b.id === "toForm") { openDlg("form"); track("InitiateCheckout", subtotal()); }
   else if (b.id === "backCart") openDlg("cart");
@@ -980,15 +1016,15 @@ async function submitOrder() {
   const L = list(), sub = subtotal(), sh = shipping(), tot = sub + sh, gift = F.gift.trim(), n = +F.wil, o2 = x => String(x).padStart(2, "0");
   const sig = JSON.stringify([L, phone, F.wil, F.com, S.dlv, tot]); if (!S.pend || S.pend.sig !== sig) S.pend = { sig, id: "Q" + Math.floor(100000 + Math.random() * 900000) }; // نفس الطلب يحتفظ بنفس الرقم
   const id = S.pend.id, both = p => p[0] === p[1] ? p[0] : `${p[0]} / ${p[1]}`, wil = `${o2(n)} ${both(WILAYAS[n - 1])}` + (MOTHER[n] ? ` (${t("was")}: ${o2(MOTHER[n])} ${both(WILAYAS[MOTHER[n] - 1])})` : ""), com = both(COMMUNES[n - 1].find(c => c[0] === F.com) || [F.com, F.com]);
-  const lines = L.map((i, k) => { const b = ptOf(i.b), nm = gift || i.n; return `${k + 1}) ` + (i.t === "p" ? `${t("pbar")}, ${t("x3", b.ml)} (${t(b.shape)}): ${i.s.map(x => by(SCENTS, x).name).join(" + ")}` : `${by(SCENTS, i.s).name} ${by(SCENTS, i.s).brand}, ${t("ml", b.ml)} (${t(b.shape)})`) + ` × ${i.q} = ${fmt(unit(i) * i.q)}` + (i.t === "p" && nm ? `\n   ${t("mGift")}: ${nm}` : ""); });
+  const lines = L.map((i, k) => { const b = ptOf(i.b), nm = gift || i.n; return `${k + 1}) ` + (i.t === "p" ? `${t("pbar")}${sep()}${t("x3", b.ml)}${i.bs ? "" : ` (${t(b.shape)})`}: ${i.s.map((x, z) => by(SCENTS, x).name + (i.bs ? ` (${t(ptOf(i.bs[z]).shape)})` : "")).join(" + ")}` : `${fullName(by(SCENTS, i.s))}${sep()}${t("ml", b.ml)} (${t(b.shape)})`) + ` × ${i.q} = ${fmt(unit(i) * i.q)}` + (i.t === "p" && nm ? `\n   ${t("mGift")}: ${nm}` : ""); });
   const adr = S.dlv === "home" ? F.adr.trim() : "", nm = F.name.trim();
-  const msg = [t("mHi"), `${t("okN")}: ${id}`, "", `${t("mItems")}:`, ...lines, "", `${t("sub")}: ${fmt(sub)}`, `${t("delivery")}: ${t(S.dlv)}, ${sh ? fmt(sh) : t("freeW")}`, `${t("total")}: ${fmt(tot)}`, "", `${t("name")}: ${nm}`, `${t("phone")}: ${phone}`, `${t("wilaya")}: ${wil}`, `${t("commune")}: ${com}`, adr ? `${t("addr")}: ${adr}` : null, "", t("mCod")].filter(x => x !== null).join("\n");
+  const msg = [t("mHi"), `${t("okN")}: ${id}`, "", `${t("mItems")}:`, ...lines, "", `${t("sub")}: ${fmt(sub)}`, `${t("delivery")}: ${t(S.dlv)}${sep()}${sh ? fmt(sh) : t("freeW")}`, `${t("total")}: ${fmt(tot)}`, "", `${t("name")}: ${nm}`, `${t("phone")}: ${phone}`, `${t("wilaya")}: ${wil}`, `${t("commune")}: ${com}`, adr ? `${t("addr")}: ${adr}` : null, "", t("mCod")].filter(x => x !== null).join("\n");
   const wa = `https://wa.me/${WA_NUM}?text=${encodeURIComponent(msg)}`; let sent = false;
   if (ORDER_URL) { sending = true; const b = $("#confirmOrder"); b.disabled = true; b.textContent = t("sending") + "…"; sent = await sendOrder({ id, name: nm, phone, wilaya: wil, commune: com, address: adr, delivery: t(S.dlv), items: lines.join("\n"), subtotal: sub, shipping: sh, total: tot, from: FROM }); sending = false; }
   else if (waReady) { const w = window.open(wa, "_blank"); if (!w && self === top) location.href = wa; }
   if (sent) track("Purchase", tot, id); else if (waReady) track("Contact", tot, id);
   S.last = { id, name: nm, total: tot, wa, sent };
-  if (sent || waReady) { if (!S.express) { S.cart = []; saveCart(); } S.express = null; F.gift = ""; S.pend = null; store.set("mahatta_form", F); } // السلة تتفرغ غير إذا الطلب عندو كيفاش يوصل
+  if (sent || waReady) { if (!S.express) { S.cart = []; saveCart(); } else if (S.tray) { W.tray = []; saveTray(); again(); } S.express = null; F.gift = ""; S.pend = null; store.set("mahatta_form", F); } // السلة تتفرغ غير إذا الطلب عندو كيفاش يوصل
   openDlg("done");
 }
 
@@ -1018,6 +1054,7 @@ function night() {
   H.ids.forEach((id, i) => { const s = by(SCENTS, id), x = cx + (i - 1) * st, col = hex3(s.color).map(v => v * .55), level = lvOf(g, .96); bs.push({ g, x, col: hex3(s.color), level }); items.push({ g, pos: [x, 0, 0], level, col, yaw: .1 }, capItem(g, x, {})); });
   show(ncv, { ppu: ppu * k, ox: -w / 2 / ppu, oy: -(big ? .62 : Math.max(.62, 100 / ppu)) }, wallOf({ sx: d * .62, ax: cx, st, aw: st * .435, n: 3, ay: g.H + g.ch + .8, dim: 1 }, bs), G3.ok ? items : []);
 }
+const waiting = [], whenReady = f => fontsOk && G3.ready ? f() : waiting.push(f);
 let fontsOk = false, inFill = false;
 const barShow = () => $("#bar").classList.toggle("on", !H.seen && !inFill && scrollY > 300);
 new IntersectionObserver(e => { inFill = e[e.length - 1].isIntersecting; barShow(); }, { rootMargin: "-30% 0px -30% 0px" }).observe($("#fill"));
@@ -1039,7 +1076,7 @@ let rz, rw = innerWidth; addEventListener("resize", () => { clearTimeout(rz); rz
 }
 bootGL();
 const fontsIn = Promise.all([document.fonts.load('20px "Riheve Text"'), document.fonts.load("700 20px Zain", "ml")]).catch(() => {});
-Promise.race([fontsIn, new Promise(r => setTimeout(r, 2500))]).then(() => { fontsOk = true; glReady(() => { document.body.classList.add("lit"); heroLayout(); stageLayout(); night(); }); });
+Promise.race([fontsIn, new Promise(r => setTimeout(r, 2500))]).then(() => { fontsOk = true; glReady(() => { document.body.classList.add("lit"); waiting.splice(0).forEach(f => f()); heroLayout(); stageLayout(); night(); }); });
 Object.assign(window, { __H: H, __W: W, __S: S, __Q: Q });
 
 
